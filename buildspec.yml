@@ -31,7 +31,8 @@ phases:
       - docker push $REPOSITORY_URI:$IMAGE_TAG
       - printf '[{"name":"web","imageUri":"%s"}]' "$REPOSITORY_URI:$IMAGE_TAG" > imagedefinitions.json
 
-artifacts:
-  files:
-    - imagedefinitions.json
-    - appspec.yml
+  artifacts:
+    files:
+      - appspec.yml
+      - 'dist/shop/**/*'
+      - imagedefinitions.json
